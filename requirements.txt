@@ -1,6 +1,5 @@
 streamlit
-sentence-transformers
-scikit-learn
+huggingface_hub
 pypdf
 python-docx
 reportlab
