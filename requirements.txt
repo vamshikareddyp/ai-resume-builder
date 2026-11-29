@@ -1,5 +1,6 @@
+
 streamlit
-huggingface_hub
+cohere
 pypdf
 python-docx
 reportlab

@@ -3,30 +3,28 @@ import os
 import math
 from functools import lru_cache
 
-from huggingface_hub import InferenceClient
+import cohere
 
-MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+MODEL_NAME = "embed-english-v3.0"
 
 
 @lru_cache(maxsize=1)
 def get_client():
-    """Create one reusable Hugging Face inference client."""
+    """Create a reusable Cohere API client."""
 
-    token = os.getenv("HF_TOKEN")
+    api_key = os.getenv("COHERE_API_KEY")
 
-    if not token:
+    if not api_key:
         raise RuntimeError(
-            "HF_TOKEN is missing. Add it to your environment variables."
+            "COHERE_API_KEY is missing. "
+            "Add it to your environment variables."
         )
 
-    return InferenceClient(
-        token=token,
-        provider="auto"
-    )
+    return cohere.ClientV2(api_key=api_key)
 
 
 def calculate_cosine_similarity(vector_a, vector_b):
-    """Calculate cosine similarity between two embedding vectors."""
+    """Calculate cosine similarity between two embeddings."""
 
     dot_product = sum(a * b for a, b in zip(vector_a, vector_b))
 
@@ -40,7 +38,7 @@ def calculate_cosine_similarity(vector_a, vector_b):
 
 
 def analyze_similarity(resume_text, job_description):
-    """Compare resume and job description using hosted ML inference."""
+    """Compare resume and job description using Cohere embeddings."""
 
     if not resume_text or not resume_text.strip():
         raise ValueError("Resume text cannot be empty.")
@@ -51,29 +49,27 @@ def analyze_similarity(resume_text, job_description):
     client = get_client()
 
     try:
-        embeddings = client.feature_extraction(
-            text=[
-                resume_text[:12000],
-                job_description[:12000]
+        response = client.embed(
+            texts=[
+                resume_text[:5000],
+                job_description[:5000]
             ],
-            model=MODEL_NAME
+            model=MODEL_NAME,
+            input_type="classification",
+            embedding_types=["float"],
+            truncate="END"
         )
 
-        # Convert NumPy output into ordinary Python lists.
-        if hasattr(embeddings, "tolist"):
-            embeddings = embeddings.tolist()
+        embeddings = response.embeddings.float
 
         if len(embeddings) != 2:
             raise RuntimeError(
-                "The inference service did not return two embeddings."
+                "Cohere did not return two embeddings."
             )
 
-        vector_a = embeddings[0]
-        vector_b = embeddings[1]
-
         similarity = calculate_cosine_similarity(
-            vector_a,
-            vector_b
+            embeddings[0],
+            embeddings[1]
         )
 
         similarity = max(-1.0, min(1.0, float(similarity)))
@@ -91,7 +87,7 @@ def analyze_similarity(resume_text, job_description):
 
     except Exception as exc:
         raise RuntimeError(
-            "Hugging Face ML inference failed. "
+            "Cohere ML inference failed. "
             f"Details: {type(exc).__name__}: {exc}"
         ) from exc
 
@@ -113,7 +109,8 @@ if __name__ == "__main__":
     result = analyze_similarity(resume, job_description)
 
     print("\n========== ML INFERENCE RESULT ==========")
-    print("Semantic Similarity Score:", result["similarity_score"], "%")
+    print("Semantic Similarity Score:",
+          result["similarity_score"], "%")
     print("Similarity Value:", result["similarity_value"])
     print("Model Used:", result["model_name"])
     print("=========================================")
