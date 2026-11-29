@@ -1,0 +1,304 @@
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f5fc;
+    color: #25243a;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background: linear-gradient(120deg, #302b63, #6b55c9);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+/* Navigation */
+nav {
+    background: white;
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+nav a {
+    text-decoration: none;
+    color: #5143a6;
+    margin: 0 20px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a18bff;
+}
+
+/* Main Content */
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(120deg, #e9e5ff, #f8f6ff);
+    border-radius: 16px;
+    margin-bottom: 30px;
+}
+
+.hero h2 {
+    font-size: 32px;
+    color: #302b63;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #6251c6;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #40338e;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 32px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 22px rgba(40,30,100,0.07);
+}
+
+.card h2 {
+    color: #5143a6;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.card > p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+/* Form Labels */
+label {
+    display: block;
+    font-weight: 600;
+    margin-top: 15px;
+    color: #333;
+}
+
+/* Input Fields */
+input, textarea {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fcfcff;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: #6251c6;
+    box-shadow: 0 0 5px rgba(98,81,198,0.2);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(120deg, #6251c6, #806be0);
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 22px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(98,81,198,0.3);
+}
+
+/* Result Section */
+.result {
+    border-top: 5px solid #6251c6;
+}
+
+.resume-content {
+    background: #faf9ff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.resume-content h1 {
+    color: #302b63;
+    font-size: 28px;
+}
+
+.resume-content h3 {
+    color: #5143a6;
+    margin-top: 22px;
+    margin-bottom: 8px;
+}
+
+.resume-content hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid #ddd;
+}
+
+/* ATS Score */
+.score {
+    font-size: 60px;
+    font-weight: bold;
+    color: #6251c6;
+    text-align: center;
+    padding: 20px;
+}
+
+.score-label {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Keywords */
+.keyword-list {
+    margin: 12px 0 25px;
+}
+
+.matched, .missing {
+    display: inline-block;
+    padding: 7px 13px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.matched {
+    background: #d8f8e5;
+    color: #13763e;
+}
+
+.missing {
+    background: #ffe0e0;
+    color: #b42323;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background: #302b63;
+    color: white;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 13px;
+    }
+}
+
+/* Print Resume */
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    .resume-content,
+    .resume-content * {
+        visibility: visible;
+    }
+
+    .resume-content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white;
+    }
+
+    .result button {
+        display: none;
+    }
+}
