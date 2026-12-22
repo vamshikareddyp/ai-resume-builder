@@ -16,14 +16,21 @@ def get_client():
 
     api_key = os.getenv("COHERE_API_KEY")
 
+    # Read from Streamlit Cloud secrets if environment variable is absent
+    if not api_key:
+        try:
+            import streamlit as st
+            api_key = st.secrets.get("COHERE_API_KEY")
+        except Exception:
+            api_key = None
+
     if not api_key:
         raise RuntimeError(
             "COHERE_API_KEY is missing. "
-            "Add it to your environment variables."
+            "Configure it in your environment or Streamlit secrets."
         )
 
     return cohere.ClientV2(api_key=api_key)
-
 
 def calculate_cosine_similarity(vector_a, vector_b):
     """Calculate cosine similarity between two embeddings."""
