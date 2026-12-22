@@ -1,7 +1,7 @@
-
 streamlit
 cohere
 pypdf
 python-docx
 reportlab
 flask
+python-dotenv

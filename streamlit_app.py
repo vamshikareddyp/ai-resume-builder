@@ -513,8 +513,8 @@ if menu == "Dashboard":
         st.markdown("### 🤖 ML-Based Analysis")
 
         st.write(
-            "Uses a pretrained Sentence Transformer model "
-            "to calculate semantic similarity."
+            "Uses Cohere's pretrained embedding model "
+"to calculate semantic similarity."
         )
 
         st.markdown("### 📊 Skill Gap Analysis")
@@ -966,8 +966,8 @@ elif menu == "ATS Score Checker":
             st.write("💡", suggestion)
 
         st.caption(
-            "ML Model: sentence-transformers/all-MiniLM-L6-v2"
-        )
+    "ML Model: Cohere embed-english-v3.0"
+)
 
         st.caption(
             "The semantic similarity is generated using a pretrained "
@@ -1016,7 +1016,7 @@ SUGGESTIONS:
 {chr(10).join(report['suggestions'])}
 
 ML MODEL:
-sentence-transformers/all-MiniLM-L6-v2
+Cohere embed-english-v3.0
 
 Note:
 This is an experimental project score, not an official ATS result.

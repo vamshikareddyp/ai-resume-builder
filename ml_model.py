@@ -1,10 +1,12 @@
-
+from dotenv import load_dotenv
 import os
 import math
 from functools import lru_cache
 
 import cohere
-
+load_dotenv()
+print("Cohere API Key Loaded:",
+      bool(os.getenv("COHERE_API_KEY")))
 MODEL_NAME = "embed-english-v3.0"
 
 

@@ -19,6 +19,21 @@ The project combines resume generation, document text extraction, keyword matchi
 - Analysis history during the application session
 - CSV export
 
+
+## Screenshots
+
+### Application Home
+![Resume Builder Home](screenshots/home.png)
+
+### Resume and Job Description Analysis
+![Resume Analysis](screenshots/resume-analysis.png)
+
+### Analysis Report
+![Analysis Report](screenshots/analysis-report.png)
+
+### Application Running
+![Terminal Output](screenshots/terminal.png)
+
 ## Technology Stack
 
 - Python
